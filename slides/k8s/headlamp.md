@@ -35,11 +35,63 @@
 
   - run it
 
-  - select the cluster you want to use and click "connect"
+  - if you already have a kubeconfig file, your cluster(s) will be visible
 
-  - then click on the cluster name
+  - if your cluster is in another kubeconfig, check the next slide!
 
 [download-headlamp]: https://headlamp.dev/#download-platforms
+
+---
+
+## Adding a cluster from another kubeconfig file
+
+- This method is useful if your cluster is in a separate kubeconfig file
+
+  (for instance: when working with training lab environments!)
+
+- First, save the kubeconfig file on your machine
+
+  (where Headlamp is running)
+
+- Then, in Headlamp, click on "Add Cluster" (lower left corner)
+
+- Then "Load from KubeConfig"
+
+- Select the kubeconfig file
+
+- Make sure that the cluster shows up and click "Next", then "Finish"
+
+- The cluster should now show up in the list of clusters!
+
+---
+
+## Special case - private addresses
+
+- This applies only to some instructor-led classes
+
+  (your instructor will tell you if you need to do this!)
+
+- You might get a connection error when trying to connect to the cluster
+
+  (this is because the kubeconfig file uses a private, internal address)
+
+- If that happens, open the kubeconfig file and check the `server:` URL
+
+- Replace the private address (e.g. `10.10.X.Y`) with the public address
+
+  (use the public address of `node1`; that's the one you use for SSH access)
+
+- Make sure that you leave the port intact (e.g. `:6443`)
+
+---
+
+## Connecting to the cluster
+
+- In the list of clusters, click on the name of the cluster
+
+- The "Overview" panel should load up, showing CPU, Memory, Pods, Nodes
+
+- You're all set!
 
 ---
 
@@ -112,15 +164,19 @@
 
 - By default, Headlamp isn't exposed to the outside world
 
-- If we want a temporary access to Headlamp:
+  (it uses a `ClusterIP` service)
+
+- For temporary access, or for local clusters:
 
   *use `kubectl port-forward` to access Headlamp's service*
 
-- If we want to expose it permanently:
+- For permanent access on production clusters:
 
-  *expose Headlamp with an Ingress, HTTPRoute, NodePort, LoadBalancer...*
+  *expose Headlamp with an Ingress or HTTPRoute*
 
-- For simplicity, we're going to use `kubectl port-forward` here
+- For testing and training environments (e.g. kubeadm lab clusters):
+
+  *expose Headlamp with a NodePort*
 
 ---
 
