@@ -6,9 +6,9 @@
 
 - Headlamp can be used:
 
-  - as a local desktop app
-
   - as a web app on a Kubernetes cluster ("in-cluster")
+
+  - as a local desktop app
 
 - Headlamp can be used to access multiple clusters
 
@@ -16,82 +16,6 @@
 
 [k8s-dashboard]: https://kubernetes.io/docs/tasks/access-application-cluster/web-ui-dashboard/
 [headlamp]: https://headlamp.dev/
-
----
-
-## Desktop app
-
-- Headlamp will use our `kubeconfig` file
-
-  (exactly like `kubectl` does)
-
-- Headlamp will use our Kubernetes permissions
-
-  (we will have exactly the same permissions as we had with `kubectl`)
-
-- To try Headlamp:
-
-  - [download it][download-headlamp] for your platform
-
-  - run it
-
-  - if you already have a kubeconfig file, your cluster(s) will be visible
-
-  - if your cluster is in another kubeconfig, check the next slide!
-
-[download-headlamp]: https://headlamp.dev/#download-platforms
-
----
-
-## Adding a cluster from another kubeconfig file
-
-- This method is useful if your cluster is in a separate kubeconfig file
-
-  (for instance: when working with training lab environments!)
-
-- First, save the kubeconfig file on your machine
-
-  (where Headlamp is running)
-
-- Then, in Headlamp, click on "Add Cluster" (lower left corner)
-
-- Then "Load from KubeConfig"
-
-- Select the kubeconfig file
-
-- Make sure that the cluster shows up and click "Next", then "Finish"
-
-- The cluster should now show up in the list of clusters!
-
----
-
-## Special case - private addresses
-
-- This applies only to some instructor-led classes
-
-  (your instructor will tell you if you need to do this!)
-
-- You might get a connection error when trying to connect to the cluster
-
-  (this is because the kubeconfig file uses a private, internal address)
-
-- If that happens, open the kubeconfig file and check the `server:` URL
-
-- Replace the private address (e.g. `10.10.X.Y`) with the public address
-
-  (use the public address of `node1`; that's the one you use for SSH access)
-
-- Make sure that you leave the port intact (e.g. `:6443`)
-
----
-
-## Connecting to the cluster
-
-- In the list of clusters, click on the name of the cluster
-
-- The "Overview" panel should load up, showing CPU, Memory, Pods, Nodes
-
-- You're all set!
 
 ---
 
@@ -106,6 +30,20 @@
   (conceptually similar to a login+password)
 
 - Step 3: connect to Headlamp
+
+---
+
+## If you're attending Jérôme's class...
+
+- Headlamp has probably been deployed automatically on your cluster
+
+- Connect to `http://<firstnode>:32100`
+
+- If you see a Headlamp login page, good news: Headlamp is installed!
+
+- To authenticate, put your password in the `ID token` field
+
+*If Headlamp isn't installed, check the next slides to learn how to set it up!*
 
 ---
 
@@ -197,6 +135,82 @@
   *...then connect to the allocated `NodePort`.*
 
 - Use the token generated earlier to authenticate
+
+---
+
+## Desktop app
+
+- Headlamp will use our `kubeconfig` file
+
+  (exactly like `kubectl` does)
+
+- Headlamp will use our Kubernetes permissions
+
+  (we will have exactly the same permissions as we had with `kubectl`)
+
+- To try Headlamp:
+
+  - [download it][download-headlamp] for your platform
+
+  - run it
+
+  - if you already have a kubeconfig file, your cluster(s) will be visible
+
+  - if your cluster is in another kubeconfig, check the next slide!
+
+[download-headlamp]: https://headlamp.dev/#download-platforms
+
+---
+
+## Adding a cluster from another kubeconfig file
+
+- This method is useful if your cluster is in a separate kubeconfig file
+
+  (for instance: when working with training lab environments!)
+
+- First, save the kubeconfig file on your machine
+
+  (where Headlamp is running)
+
+- Then, in Headlamp, click on "Add Cluster" (lower left corner)
+
+- Then "Load from KubeConfig"
+
+- Select the kubeconfig file
+
+- Make sure that the cluster shows up and click "Next", then "Finish"
+
+- The cluster should now show up in the list of clusters!
+
+---
+
+## Special case - private addresses
+
+- This applies only to some instructor-led classes
+
+  (your instructor will tell you if you need to do this!)
+
+- You might get a connection error when trying to connect to the cluster
+
+  (this is because the kubeconfig file uses a private, internal address)
+
+- If that happens, open the kubeconfig file and check the `server:` URL
+
+- Replace the private address (e.g. `10.10.X.Y`) with the public address
+
+  (use the public address of `node1`; that's the one you use for SSH access)
+
+- Make sure that you leave the port intact (e.g. `:6443`)
+
+---
+
+## Connecting to the cluster
+
+- In the list of clusters, click on the name of the cluster
+
+- The "Overview" panel should load up, showing CPU, Memory, Pods, Nodes
+
+- You're all set!
 
 ---
 
