@@ -291,6 +291,11 @@ _cmd_create() {
     fi
 
     . tags/$TAG/settings.env
+    if ! [ "$USER_PASSWORD" ]; then
+        info "USER_PASSWORD is blank. Generating a password for this batch."
+        USER_PASSWORD=$(base64 /dev/urandom | tr -d +/ | head -c20)
+        printf "\n# Password was auto-generated.\nUSER_PASSWORD=$USER_PASSWORD\n" >> tags/$TAG/settings.env
+    fi
 
     echo $MODE > tags/$TAG/mode
     echo $PROVIDER > tags/$TAG/provider
@@ -473,6 +478,22 @@ _cmd_docker() {
     "
 }
 
+_cmd headlamp "Install the Headlamp dashboard and expose it over a NodePort"
+_cmd_headlamp() {
+    TAG=$1
+    need_tag
+
+    pssh "
+    if i_am_first_node; then
+        helm upgrade -i headlamp headlamp --repo https://kubernetes-sigs.github.io/headlamp/ \
+        --namespace kube-system \
+        --set service.type=NodePort \
+        --set service.nodePort=32100 \
+        --set config.enableHelm=true \
+        --version 0.46.0
+    fi"
+}
+
 _cmd kubebins "Install Kubernetes and CNI binaries but don't start anything"
 _cmd_kubebins() {
     TAG=$1
@@ -600,6 +621,10 @@ _cmd_kubeadm() {
     # Copy the AdmissionConfiguration file.
     pssh "sudo mkdir -p /etc/kubernetes"
     pssh -I "sudo tee /etc/kubernetes/AdmissionConfiguration.yaml" < lib/AdmissionConfiguration.yaml
+    # Create the tokens file.
+    # (This is optionally used by headlamp.)
+    echo "$USER_PASSWORD,system:serviceaccount:kube-system:headlamp,sa-headlamp-token," |
+    pssh -I "sudo tee /etc/kubernetes/tokens.csv"
 
     # Initialize kube control plane
     pssh --timeout 200 "
@@ -681,12 +706,19 @@ apiServer:
   extraArgs:
   - name: admission-control-config-file
     value: /etc/kubernetes/AdmissionConfiguration.yaml
+  - name: token-auth-file
+    value: /etc/kubernetes/tokens.csv
   extraVolumes:
   - name: admission-control-config-file
     hostPath: /etc/kubernetes/AdmissionConfiguration.yaml
     mountPath: /etc/kubernetes/AdmissionConfiguration.yaml
     readOnly: true
-    pathType: File  
+    pathType: File
+  - name: tokens-csv-file
+    hostPath: /etc/kubernetes/tokens.csv
+    mountPath: /etc/kubernetes/tokens.csv
+    readOnly: true
+    pathType: File
 networking:
   serviceSubnet: \$SERVICE_SUBNET
 $CLUSTER_CONFIGURATION_KUBERNETESVERSION
@@ -1467,6 +1499,11 @@ _cmd_passwords() {
                 hashedpassword=$(echo -n $password | argon2 saltysalt$RANDOM -e)
                 sudo -u $login mkdir -p /home/$login/.config/code-server
                 echo "hashed-password: \"$hashedpassword\"" | sudo -u $login tee /home/$login/.config/code-server/config.yaml >/dev/null
+                if i_am_first_node; then
+                  echo "$password,system:serviceaccount:kube-system:headlamp,sa-headlamp-token," | sudo tee /etc/kubernetes/tokens.csv
+                  kubectl get service headlamp --namespace kube-system &&
+                  sudo crictl stop $(sudo crictl ps --name kube-apiserver -q)
+                fi >/dev/null
                 '
         done
     done
