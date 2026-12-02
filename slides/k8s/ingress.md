@@ -254,7 +254,7 @@ one of the goals of the Gateway API. (More on that at the end of this section!)*
 
 - Install Traefik on your cluster:
   ```bash
-  kubectl apply -f ~/container.training/k8s/traefik.yml
+  kubectl apply -f ~/container.training/k8s/traefik.yaml
   ```
 
 ]
