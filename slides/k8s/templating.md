@@ -145,7 +145,7 @@
 
 - Text templating engine
 
-  (based on Go's [text/template] + [Sprig] + other Kubernetes )
+  (based on Go's [text/template] + [Sprig] + other Kubernetes helpers)
 
 - Templates can use "values"
 
