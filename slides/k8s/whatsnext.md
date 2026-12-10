@@ -151,7 +151,7 @@ And *then* it is time to look at orchestration!
   - URI mapping
   - and much more!
 
-- [This section](kube-selfpaced.yml.html#toc-exposing-http-services-with-ingress-resources) shows how to expose multiple HTTP apps using [Træfik](https://docs.traefik.io/user-guide/kubernetes/)
+- [This section](kube-selfpaced.yml.html#toc-exposing-http-services-with-ingress-resources) shows how to expose multiple HTTP apps using [Træfik](https://doc.traefik.io/traefik/v1.7/user-guide/kubernetes/)
 
 ---
 
