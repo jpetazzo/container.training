@@ -151,7 +151,7 @@ And *then* it is time to look at orchestration!
   - URI mapping
   - and much more!
 
-- [This section](kube-selfpaced.yml.html#toc-exposing-http-services-with-ingress-resources) shows how to expose multiple HTTP apps using [Træfik](https://doc.traefik.io/traefik/v1.7/user-guide/kubernetes/)
+- [This section](kube-selfpaced.yml.html#toc-exposing-http-services-with-ingress-resources) shows how to expose multiple HTTP apps using [Træfik](https://doc.traefik.io/traefik/getting-started/kubernetes/)
 
 ---
 
@@ -173,19 +173,23 @@ And *then* it is time to look at orchestration!
 
 ## Metrics
 
-- The kubelet embeds [cAdvisor](https://github.com/google/cadvisor), which exposes container metrics
+- Any decent cluster should have the [Metrics API] available
 
-  (cAdvisor might be separated in the future for more flexibility)
+  (if it's not: install [metrics-server]!)
 
-- It is a good idea to start with [Prometheus](https://prometheus.io/)
+- This only exposes basic metrics, without history
 
-  (even if you end up using something else)
+- For fine-grained metrics and retention:
 
-- Starting from Kubernetes 1.8, we can use the [Metrics API](https://kubernetes.io/docs/tasks/debug-application-cluster/core-metrics-pipeline/)
+  - use a SAAS (New Relic, Datadog...)
 
-- [Heapster](https://github.com/kubernetes/heapster) was a popular add-on
+  - self-host something like Prometheus + Grafana
 
-  (but is being [deprecated](https://github.com/kubernetes/heapster/blob/master/docs/deprecation.md) starting with Kubernetes 1.11)
+  - pro-tip: check [kube-prometheus-stack]!
+
+[metrics-server]: https://kubernetes-sigs.github.io/metrics-server/
+[Metrics API]: https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/
+[kube-prometheus-stack]: https://artifacthub.io/packages/helm/prometheus-community/kube-prometheus-stack
 
 ---
 
@@ -225,56 +229,14 @@ And *then* it is time to look at orchestration!
 
 ## A few tools to manage stacks
 
+In increasing level of complexity / features...
+
 - Shell scripts invoking `kubectl`
 
 - YAML resource manifests committed to a repo
 
-- [Kustomize](https://github.com/kubernetes-sigs/kustomize)
-  (YAML manifests + patches applied on top)
+- Kustomize
 
-- [Helm](https://github.com/kubernetes/helm)
-  (YAML manifests + templating engine)
+- Helm
 
-- [Spinnaker](https://www.spinnaker.io/)
-  (Netflix' CD platform)
-
-- [Brigade](https://brigade.sh/)
-  (event-driven scripting; no YAML)
-
----
-
-## Cluster federation
-
---
-
-![Star Trek Federation](images/startrek-federation.jpg)
-
---
-
-Sorry Star Trek fans, this is not the federation you're looking for!
-
---
-
-(If I add "Your cluster is in another federation" I might get a 3rd fandom wincing!)
-
----
-
-## Cluster federation
-
-- Kubernetes master operation relies on etcd
-
-- etcd uses the [Raft](https://raft.github.io/) protocol
-
-- Raft recommends low latency between nodes
-
-- What if our cluster spreads to multiple regions?
-
---
-
-- Break it down in local clusters
-
-- Regroup them in a *cluster federation*
-
-- Synchronize resources across clusters
-
-- Discover resources across clusters
+- FluxCD or ArgoCD
