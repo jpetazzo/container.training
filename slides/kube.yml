@@ -1,0 +1,66 @@
+title: |
+  Kubernetes
+
+#chat: ""
+
+gitrepo: github.com/jpetazzo/container.training
+
+slides: https://2027-01-adyen.container.training/
+
+#slidenumberprefix: "#SomeHashTag &mdash; "
+
+exclude:
+- self-paced
+
+content:
+- shared/title.md
+- logistics.md
+- shared/about-slides.md
+- k8s/prereqs-advanced.md
+- shared/handson.md
+- k8s/labs-live.md
+- shared/connecting.md
+- k8s/labs-async.md
+- shared/toc.md
+- # DAY 1
+  - k8s/demo-apps.md        # level set
+  - k8s/rollout.md
+  - k8s/healthchecks.md
+  - |
+    # (TODO) draining long-running connections cleanly on pod shutdown
+  - k8s/configuration.md
+- # DAY 2
+  - k8s/resource-limits.md
+  - k8s/taints-and-tolerations.md
+  - |
+    # (TODO) kueue and what it brings
+  - k8s/ingress.md
+  - k8s/ingress-tls.md
+  - k8s/kustomize.md
+  - k8s/helm-intro.md
+- # DAY 3
+  - k8s/pv-pvc-sc.md
+  - k8s/statefulsets.md
+  - k8s/disruptions.md
+  - k8s/horizontal-pod-autoscaler.md
+  - k8s/authn-authz.md
+  - k8s/pod-security-intro.md
+  - k8s/pod-security-admission.md
+  - k8s/kyverno.md
+  - k8s/netpol.md
+  - |
+    # (TODO) cilium network policies
+  - k8s/owner-and-dependents.md
+  - shared/thankyou.md
+- # LABS
+  - |
+    # (LABS)
+  - |
+    # (TODO) zero-downtime lab
+  - exercises/namespace-self-destruct-details.md
+  - exercises/rbac-details.md
+  - exercises/reqlim-details.md
+  - exercises/netpol-details.md
+  - |
+    # (TODO) kyverno lab to block specific labels (PSS/PSA)
+
