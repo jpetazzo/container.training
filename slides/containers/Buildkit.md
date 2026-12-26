@@ -370,11 +370,14 @@ RUN --mount=type=cache,target=/pipcache pip install --cache-dir /pipcache ...
 
 - Buildkit is also used in other systems:
 
-  - [Earthly] - generic repeatable build pipelines
+  - [EarthBuild] - generic repeatable build pipelines (community fork of Earthly)
 
   - [Dagger] - CICD pipelines that run anywhere
 
+  - [Depot] - hosted Buildkit builders with a persistent cache
+
   - and more!
 
-[Earthly]: https://earthly.dev/
+[EarthBuild]: https://earthbuild.dev/
 [Dagger]: https://dagger.io/
+[Depot]: https://depot.dev/
